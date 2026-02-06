@@ -22,12 +22,29 @@
   z-index: -1;
 }
 
-.card-grid{
-    width: 350px;
-    height: 220px;
-    background-color: white;
-    border-radius: 20px;
-    display: flex;
-    justify-items: center;
+.card {
+  background-color: white;
+  width: 300px;
+  height: 200px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
+  text-align: center; 
+  padding: 20px;
+}
+
+.button-container {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+.button-container button {
+    cursor: pointer;
+
+    background-color: black;
+    color: white;
 }
