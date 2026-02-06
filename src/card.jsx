@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 
 import './App.css';
 
-const Card = ({ title, content }) => {
+const Card = ({ title, content, color }) => {
     const [isFlipped, setIsFlipped] = useState(false);
 
     useEffect(() => {
@@ -14,9 +14,14 @@ const Card = ({ title, content }) => {
     };
 
   return (
-    <div className="card" onClick = {handleFlip}>
-      <div className="card-content">
-        <h2>{isFlipped ? content : title}</h2>
+    <div className={`card ${isFlipped ? 'flipped' : ''}`} onClick={handleFlip}>
+      <div className="card-inner">
+        <div className="card-front" style={{ backgroundColor: color }}>
+          <h2>{title}</h2>
+        </div>
+        <div className="card-back" style={{ backgroundColor: color }}>
+          <h2>{content}</h2>
+        </div>
       </div>
     </div>
   );
