@@ -55,9 +55,17 @@
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
+.card-img {
+  width: 100px;  
+  height: 100px;     
+  object-fit: contain; 
+  margin-bottom: 10px; 
+}
+
 .card-front {
-  background-color: white;
-  color: black;
+    background-color: white;
+    color: black;
+    flex-direction: column;
 }
 
 .card-back {
