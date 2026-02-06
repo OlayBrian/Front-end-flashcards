@@ -1,37 +1,30 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
-import card from './card.jsx'
+import Card from './card.jsx'
 import background from './assets/React-icon.svg.png'
 
-
-const flashcards = [
+function App() {
+  const flashcards = [
   { title: "HTML", content: "HyperText Markup Language - The skeleton of the web." },
   { title: "CSS", content: "Cascading Style Sheets - The skin and makeup of the web." },
   { title: "React", content: "A JavaScript library for building user interfaces." },
   { title: "State", content: "An object that stores data for a component." }
 ];
-
-function App() {
   const [count, setCount] = useState(0)
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Tracks which card we are on (starts at 0, the first card)
-const [currentIndex, setCurrentIndex] = useState(0);
+  const nextCard = () => {
+    if (currentIndex < flashcards.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    }
+  };
 
-// Logic to go forward
-const nextCard = () => {
-  if (currentIndex < flashcards.length - 1) {
-    setCurrentIndex(currentIndex + 1);
-  }
-};
-
-// Logic to go backward
-const prevCard = () => {
-  if (currentIndex > 0) {
-    setCurrentIndex(currentIndex - 1);
-  }
-};
+  const prevCard = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
+    }
+  };
+  
   return (
     <>
       <div className = 'background-image'>
@@ -46,13 +39,20 @@ const prevCard = () => {
           <h3>Test your knowledge on Web Deisgn!</h3>
         </div>
         <div className = 'total-card-count'>
-
+          <p>Card {currentIndex + 1 } of {flashcards.length}</p>
         </div>
-        <div className = 'card-grid'>
 
+        <div className = 'card-grid'>
+          <Card 
+            title={flashcards[currentIndex].title} 
+            content={flashcards[currentIndex].content} 
+          />
+        </div>
+        <div className="button-container">
+           <button onClick={prevCard}>← Back</button>
+           <button onClick={nextCard}>Next →</button>
         </div>
       </div>
-
     </>
   )
 }
